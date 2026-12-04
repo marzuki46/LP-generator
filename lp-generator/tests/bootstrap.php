@@ -202,6 +202,7 @@ require_once dirname( __DIR__ ) . '/includes/class-lp-parent-pages.php';
 require_once dirname( __DIR__ ) . '/includes/class-lp-warnings.php';
 require_once dirname( __DIR__ ) . '/includes/class-lp-spec.php';
 require_once dirname( __DIR__ ) . '/includes/class-lp-template.php';
+require_once dirname( __DIR__ ) . '/includes/class-lp-blueprint.php';
 require_once dirname( __DIR__ ) . '/includes/class-lp-type-template.php';
 require_once dirname( __DIR__ ) . '/includes/class-landing-page.php';
 require_once dirname( __DIR__ ) . '/includes/class-aida-layout.php';

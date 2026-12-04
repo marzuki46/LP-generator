@@ -3,7 +3,7 @@
  * Plugin Name:       LP Generator
  * Plugin URI:        https://example.com/lp-generator
  * Description:       Generates a complete TOFU/MOFU/BOFU funnel — landing page plus supporting articles — from a single offer campaign using 9Router AI, then submits new URLs to PuSH and IndexNow 10 seconds after publishing.
- * Version:           2.0.4
+ * Version:           2.0.5
  * Update URI:        https://github.com/marzuki46/LP-generator
  * Requires at least: 6.4
  * Requires PHP:      8.1
@@ -22,7 +22,7 @@ namespace LPG;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LPG_VERSION', '2.0.4' );
+define( 'LPG_VERSION', '2.0.5' );
 define( 'LPG_FILE', __FILE__ );
 define( 'LPG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LPG_URL', plugin_dir_url( __FILE__ ) );
@@ -53,6 +53,7 @@ require_once LPG_PATH . 'includes/class-lp-parent-pages.php';
 require_once LPG_PATH . 'includes/class-lp-warnings.php';
 require_once LPG_PATH . 'includes/class-lp-spec.php';
 require_once LPG_PATH . 'includes/class-lp-template.php';
+require_once LPG_PATH . 'includes/class-lp-blueprint.php';
 require_once LPG_PATH . 'includes/class-lp-type-template.php';
 require_once LPG_PATH . 'includes/class-landing-page.php';
 require_once LPG_PATH . 'includes/class-aida-layout.php';

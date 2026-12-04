@@ -24,6 +24,24 @@
 .lpgen-tier-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .lpgen-tier-actions .description { margin: 0; }
 
+.lpgen-blueprint-picker { margin: 14px 0; padding: 14px; border: 1px solid #c3c4c7; border-radius: 8px; background: #f6f7f7; }
+.lpgen-blueprint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+.lpgen-blueprint-card { padding: 10px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; }
+.lpgen-blueprint-card strong { display: block; margin: 8px 0 4px; font-size: 13px; }
+.lpgen-blueprint-card p { margin: 0 0 6px; color: #50575e; font-size: 11px; line-height: 1.5; }
+.lpgen-blueprint-card small { display: block; color: #787c82; font-size: 10px; line-height: 1.4; }
+.lpgen-blueprint-card__mock { display: flex; flex-direction: column; gap: 5px; height: 74px; padding: 8px; border-radius: 6px; background: #1d2327; }
+.lpgen-blueprint-card__hero { display: block; height: 18px; border-radius: 3px; background: #ff6b35; }
+.lpgen-blueprint-card__line { display: block; width: 70%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.55); }
+.lpgen-blueprint-card__boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.lpgen-blueprint-card__boxes i { display: block; height: 14px; border-radius: 3px; background: rgba(255,255,255,.28); }
+.lpgen-blueprint-card__cta { display: block; width: 45%; height: 9px; margin-top: auto; border-radius: 3px; background: #ffd166; }
+.lpgen-blueprint-card__mock--local-service .lpgen-blueprint-card__boxes { grid-template-columns: 1fr 1fr; }
+.lpgen-blueprint-card__mock--product-launch .lpgen-blueprint-card__boxes i:first-child { grid-column: 1 / -1; }
+.lpgen-blueprint-card__mock--affiliate-review .lpgen-blueprint-card__hero { background: #f6c98a; }
+.lpgen-blueprint-card__mock--direct-response .lpgen-blueprint-card__boxes { grid-template-columns: 1fr; }
+.lpgen-blueprint-picker select { min-width: 260px; }
+
 .lpgen-form-section { margin: 18px 0; padding: 16px 18px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; }
 .lpgen-form-section > summary { cursor: pointer; font-weight: 700; }
 .lpgen-form-section > summary:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }

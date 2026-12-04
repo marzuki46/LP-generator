@@ -1,0 +1,61 @@
+/* Selectable LP minisite blueprints. Scoped to .lpg-lp so themes cannot leak in. */
+.lpg-lp { --lpg-bp-accent: var(--lpm-orange, #ff6b35); --lpg-bp-surface: var(--lpm-tint, #f5f7fa); }
+
+/* SaaS: dense product story, sharp comparison, three price cards. */
+.lpg-lpb--saas .lpg-lpt__hero,
+.lpg-lpb--saas .lpg-lp__hero { border-top: 4px solid var(--lpg-bp-accent); }
+.lpg-lpb--saas .lpg-lpt__cards,
+.lpg-lpb--saas .lpg-lp__cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.lpg-lpb--saas .lpg-lpt__cards li,
+.lpg-lpb--saas .lpg-lp__cards li { border-top: 3px solid var(--lpg-bp-accent); }
+.lpg-lpb--saas .lpg-lpt__table-wrap table th,
+.lpg-lpb--saas .lpg-lp__table-wrap table th { color: var(--lpg-bp-accent); }
+.lpg-lpb--saas .lpg-lpt__price-card,
+.lpg-lpb--saas .lpg-lpt__price-grid { background: #fff; }
+
+/* Local service: warm trust rail and stacked area coverage. */
+.lpg-lpb--local .lpg-lpm__breadcrumb { border-bottom: 1px solid var(--lpm-line); }
+.lpg-lpb--local .lpg-lpt__section-media img { border: 6px solid #fff; box-shadow: 0 10px 30px rgba(23,32,51,.12); }
+.lpg-lpb--local .lpg-lpm__footer-col strong { color: var(--lpm-gold); }
+
+/* Product launch: image-forward hero + offer stack emphasis. */
+.lpg-lpb--launch .lpg-lpt__hero,
+.lpg-lpb--launch .lpg-lp__hero { background: linear-gradient(160deg, #fff, var(--lpg-bp-surface)); }
+.lpg-lpb--launch .lpg-lpt__hero h1,
+.lpg-lpb--launch .lpg-lpt__hero h2,
+.lpg-lpb--launch .lpg-lpt__hero h3 { color: var(--lpm-ink); }
+.lpg-lpb--launch .lpg-lpt__hero .lpg-lp__intro { color: var(--lpm-muted); }
+.lpg-lpb--launch .lpg-lpt__hero .lpg-lp__eyebrow { color: var(--lpm-orange); }
+.lpg-lpb--launch .lpg-lpt__section-media img { border-radius: 20px 4px 20px 4px; }
+.lpg-lpb--launch .lpg-lpt__price-tier--featured { box-shadow: 0 14px 34px rgba(255,107,53,.18); }
+
+/* Affiliate review: calmer, disclosure-first, neutral CTA. */
+.lpg-lpb--review .lpg-lpt__disclosure-top { border-top: 3px solid #f0c9a4; }
+.lpg-lpb--review .lpg-lpt__hero h1,
+.lpg-lpb--review .lpg-lpt__hero h2,
+.lpg-lpb--review .lpg-lpt__hero h3 { color: var(--lpm-ink); }
+.lpg-lpb--review .lpg-lpt__hero .lpg-lp__intro { color: var(--lpm-muted); }
+.lpg-lpb--review .lpg-lpt__hero .lpg-lp__eyebrow { color: #7a3b10; }
+.lpg-lpb--review .lpg-lpt__section-media img { filter: saturate(.85); border-radius: 10px; }
+.lpg-lpb--review .lpg-lpt__price-box .lpg-lp__button { border-radius: 6px; }
+.lpg-lpb--review .lpg-related__kicker { color: #7a3b10; background: #fff4e6; }
+
+/* Direct response: narrow, high-contrast, single repeated action. */
+.lpg-lpb--direct .lpg-lpt__hero,
+.lpg-lpb--direct .lpg-lp__hero,
+.lpg-lpb--direct .lpg-lpt__section,
+.lpg-lpb--direct .lpg-lp__section { max-width: 760px; margin-left: auto; margin-right: auto; }
+.lpg-lpb--direct .lpg-lpt__support-grid,
+.lpg-lpb--direct .lpg-lp__cards { grid-template-columns: 1fr; }
+.lpg-lpb--direct .lpg-lpt__section-media { display: none; }
+.lpg-lpb--direct .lpg-lp__button { font-size: 1.05rem; }
+
+@media (max-width: 720px) {
+  .lpg-lpb--direct .lpg-lpt__hero,
+  .lpg-lpb--direct .lpg-lp__hero { margin: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lpg-lpb--saas .lpg-lpt__cards li,
+  .lpg-lpb--launch .lpg-lpt__price-tier { transition: none; }
+}

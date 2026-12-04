@@ -488,6 +488,7 @@ final class Generator {
 		$context['content_area'] = $areas ? $areas[ $context['item_index'] % count( $areas ) ] : (string) ( $campaign['city'] ?? '' );
 		$context['target_stage'] = 'bofu';
 		$context['lp_brief']     = LpBriefGenerator::generate( $context );
+		$context['lp_blueprint_focus'] = LpBlueprint::get( $campaign )['content_focus'];
 
 		if ( 'article' === $kind ) {
 			$topic_item_id = (int) ( $payload['topic_item_id'] ?? 0 );

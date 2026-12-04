@@ -54,6 +54,7 @@ final class CampaignUI {
 			'framework'         => 'aida',
 			'lp_post_type'      => 'page',
 			'lp_layout'        => 'canvas',
+			'lp_blueprint'     => LpBlueprint::DEFAULT,
 			'article_post_type' => 'post',
 			'publish_status'    => 'draft',
 			'index_enabled'     => 1,
@@ -281,6 +282,29 @@ final class CampaignUI {
 							<p class="description"><?php echo esc_html__( 'LP dibuat sebagai HTML responsif WordPress. AI menyiapkan rencana section khusus campaign mengikuti formula pilihan, atau merancang urutan sendiri pada mode Framework AI Khusus. Rencana disiapkan otomatis saat Mulai Generate.', 'lp-generator' ); ?></p>
 							<p><label for="lpgen_lp_layout"><?php echo esc_html__( 'Tampilan LP:', 'lp-generator' ); ?></label> <select id="lpgen_lp_layout" name="lpgen[lp_layout]"><option value="canvas" <?php selected( $values['lp_layout'], 'canvas' ); ?>><?php echo esc_html__( 'Halaman LP penuh', 'lp-generator' ); ?></option><option value="theme" <?php selected( $values['lp_layout'], 'theme' ); ?>><?php echo esc_html__( 'Ikuti layout tema WordPress', 'lp-generator' ); ?></option></select></p>
 							<p><label for="lpgen_lp_model"><?php echo esc_html__( 'Model desain LP:', 'lp-generator' ); ?></label> <select id="lpgen_lp_model" name="lpgen[lp_model]"><?php foreach ( LpTemplate::MODELS as $model_key => $model_label ) : ?><option value="<?php echo esc_attr( $model_key ); ?>" <?php selected( LpTemplate::clean( $values['lp_model'] ?? '' ), $model_key ); ?>><?php echo esc_html( $model_label ); ?></option><?php endforeach; ?></select><br><span class="description"><?php echo esc_html__( 'JSON konten AI dikonversi plugin ke model visual ini. Framework copywriting tetap mengatur urutan pesan.', 'lp-generator' ); ?></span></p>
+							<div class="lpgen-blueprint-picker">
+								<p><label for="lpgen_lp_blueprint"><?php echo esc_html__( 'Kerangka LP / Mini-site:', 'lp-generator' ); ?></label>
+									<select id="lpgen_lp_blueprint" name="lpgen[lp_blueprint]">
+										<?php foreach ( LpBlueprint::for_select() as $bp_key => $bp_label ) : ?>
+											<option value="<?php echo esc_attr( $bp_key ); ?>" <?php selected( LpBlueprint::clean( $values['lp_blueprint'] ?? '' ), $bp_key ); ?>><?php echo esc_html( $bp_label ); ?></option>
+										<?php endforeach; ?>
+									</select><br><span class="description"><?php echo esc_html__( 'Blueprint menentukan blok yang ditekankan dan kedalaman konten. Formula copywriting tetap mengurutkan pesan; model desain tetap mengatur kulit visual.', 'lp-generator' ); ?></span></p>
+								<div class="lpgen-blueprint-grid">
+									<?php foreach ( LpBlueprint::previews() as $preview ) : ?>
+										<div class="lpgen-blueprint-card" data-blueprint="<?php echo esc_attr( $preview['key'] ); ?>">
+											<div class="lpgen-blueprint-card__mock lpgen-blueprint-card__mock--<?php echo esc_attr( str_replace( '_', '-', $preview['key'] ) ); ?>" aria-hidden="true">
+												<span class="lpgen-blueprint-card__hero"></span>
+												<span class="lpgen-blueprint-card__line"></span>
+												<span class="lpgen-blueprint-card__boxes"><i></i><i></i><i></i></span>
+												<span class="lpgen-blueprint-card__cta"></span>
+											</div>
+											<strong><?php echo esc_html( $preview['label'] ); ?></strong>
+											<p><?php echo esc_html( $preview['tagline'] ); ?></p>
+											<small><?php echo esc_html( implode( ' · ', $preview['sections'] ) ); ?></small>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							</div>
 							<p><label for="lpgen_article_theme"><?php echo esc_html__( 'Tema artikel pendukung:', 'lp-generator' ); ?></label> <select id="lpgen_article_theme" name="lpgen[article_theme]"><option value="editorial" <?php selected( $values['article_theme'] ?? 'editorial', 'editorial' ); ?>><?php echo esc_html__( 'Editorial', 'lp-generator' ); ?></option><option value="magazine" <?php selected( $values['article_theme'] ?? '', 'magazine' ); ?>><?php echo esc_html__( 'Magazine', 'lp-generator' ); ?></option><option value="minimal" <?php selected( $values['article_theme'] ?? '', 'minimal' ); ?>><?php echo esc_html__( 'Minimal', 'lp-generator' ); ?></option></select><br><span class="description"><?php echo esc_html__( 'Tema ini dipakai TOFU, MOFU, dan artikel tag campaign ini saja.', 'lp-generator' ); ?></span></p>
 							<p><label for="lpgen_lp_target_keyword"><?php echo esc_html__( 'Target keyword LP (anchor internal link):', 'lp-generator' ); ?></label> <input class="regular-text" type="text" id="lpgen_lp_target_keyword" name="lpgen[lp_target_keyword]" value="<?php echo esc_attr( (string) ( $values['lp_target_keyword'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( trim( (string) ( $values['offer_name'] ?? '' ) . ' ' . (string) ( $values['city'] ?? '' ) ) ); ?>" /><br><span class="description"><?php echo esc_html__( 'Kosongkan untuk memakai Nama penawaran + Kota. Anchor ini dipakai semua artikel TOFU/MOFU/tag yang menuju LP.', 'lp-generator' ); ?></span></p>
 							<div id="lpgen_framework_steps_preview" style="margin-top:10px;">
@@ -641,6 +665,9 @@ final class CampaignUI {
 					break;
 				case 'lp_model':
 					$data[ $key ] = LpTemplate::clean( $value );
+					break;
+				case 'lp_blueprint':
+					$data[ $key ] = LpBlueprint::clean( $value );
 					break;
 				case 'lp_target_keyword':
 					$data[ $key ] = Utils::truncate( Utils::clean_text( $value ), 100 );

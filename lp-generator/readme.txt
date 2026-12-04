@@ -4,7 +4,7 @@ Tags: landing page, seo, content, ai, funnel
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,12 @@ The requested behavior is to let the post settle and permalink become available 
 No. Google has no public URL push API for ordinary pages. PuSH notifies feed hubs; IndexNow covers participating engines. Use Search Console manually for Google priority.
 
 == Changelog ==
+
+= 2.0.5 =
+* Tambah 5 blueprint LP mini-site yang bisa dipilih per campaign: SaaS, Local Service, Product Launch, Affiliate Review, dan Direct Response.
+* Blueprint menentukan blok yang ditekankan dan kedalaman konten; formula copywriting dan model desain tetap berfungsi seperti sebelumnya.
+* Prompt LP diperdalam: 180–300 kata per section, comparison, objection, dan next step; token dinaikkan ke 12000.
+* Perbaikan kontras judul hero pada blueprint berlatar terang.
 
 = 2.0.4 =
 * Navigasi LP AIDA: Home (root domain), Blog (support content keyword + kota), Jasa (LP wilayah), Contact & About Us (root domain, bisa dioverride per campaign).

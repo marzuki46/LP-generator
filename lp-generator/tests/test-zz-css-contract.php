@@ -14,3 +14,7 @@ lpg_assert_true( false !== strpos( $models, '.lpg-related__kicker::after' ), 'ki
 lpg_assert_true( false !== strpos( $models, '.lpg-lpm__nav-links' ), 'navigasi AIDA tersedia' );
 lpg_assert_true( false !== strpos( $models, '.lpg-lpm__breadcrumb' ), 'breadcrumb AIDA tersedia' );
 lpg_assert_true( false !== strpos( $types, '.lpg-lpt__hero-aside' ) && false !== strpos( $types, '.lpg-lpt__price-card' ), 'sticky aside dan kartu harga AIDA tersedia' );
+$blueprints = (string) file_get_contents( $css_dir . 'lp-blueprints.css' );
+foreach ( array( 'saas', 'local', 'launch', 'review', 'direct' ) as $shell ) {
+ lpg_assert_true( false !== strpos( $blueprints, '.lpg-lpb--' . $shell ), 'shell blueprint ' . $shell . ' punya CSS' );
+}

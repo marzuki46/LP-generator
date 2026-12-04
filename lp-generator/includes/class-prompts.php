@@ -67,6 +67,9 @@ final class Prompts {
 			'framework_steps',
 			'framework_slug',
 			'framework_plan',
+			'lp_model',
+			'lp_blueprint',
+			'lp_blueprint_focus',
 			'mofu_count',
 			'tofu_count',
 			'existing_titles',
@@ -373,20 +376,25 @@ final class Prompts {
 					? ' AIDA hero rule: section 1 heading MUST equal root title and its body MUST equal root intro (25–60 words); Attention is the hero, not a duplicated section. Section 2 explains needs/context, section 3 develops benefits with 3–6 concrete cards, section 4 gives a clear action and objections. Leave table and quote empty everywhere; cards and bullets must be empty in sections 1 and 4.'
 					: ' Write each section for its contract role: use cards for benefits/packages, a table only for real comparisons or specifications, bullets for supporting details, and a process only where sequence matters.' );
 		}
+		$blueprint     = LpBlueprint::get( $context );
+		$blueprint_line = 'LP BLUEPRINT: "' . $blueprint['label'] . '". Content focus: ' . $blueprint['content_focus']
+			. ' Depth rule: ' . $blueprint['depth']
+			. ' Emphasised blocks: ' . implode( ', ', $blueprint['sections'] ) . '.'
+			. ' CTA positions: ' . implode( ', ', $blueprint['cta'] ) . '. Keep framework step order unchanged; the blueprint shapes emphasis, not step names.';
 		return array(
 			'system' => self::system_base(),
-			'max_tokens' => 8192,
+			'max_tokens' => 12000,
 			'user' => implode( "\n\n", array(
 				'Task: write the complete sales landing page (BOFU) for this offer. The plugin will render semantic, responsive WordPress HTML; return structured JSON only, never raw HTML, CSS, scripts or Markdown.',
 				self::format_context( $context, array( 'existing_titles', 'amazon_products' ) ),
 				CognitiveEngine::time_line(),
 				self::language_line( (string) ( $context['language'] ?? 'id' ) ),
-				self::offer_line( (string) ( $context['offer_type'] ?? 'product' ) ), self::entity_line( $context ), self::framework_line( $context ), $contract,
+				self::offer_line( (string) ( $context['offer_type'] ?? 'product' ) ), self::entity_line( $context ), self::framework_line( $context ), $contract, $blueprint_line,
 				'Follow framework_plan.steps exactly. Return EXACTLY one section per step in the same order, with "step" numbered 1..N. Fulfil its heading_goal in reader-facing language. Do not show framework labels such as Attention or Agitate as public headings. Hero, FAQ and final CTA are rendered separately; do not add them as extra sections.',
 				'Return JSON keys: "title" (benefit-focused H1), "intro" (natural hero subheadline, 25–60 words), "seo_title" (<=60 chars), "meta_description" (<=155 chars), "sections" (array of {"step":integer,"heading":string,"body":string,"bullets":string[],"cards":[{"title":string,"body":string}],"table":{"columns":string[],"rows":string[][]},"quote":{"text":string,"source":string}}), "cta_text" (string), "cta_url" (copy offer_url), "faq" (4–6 {"q":string,"a":string}), "tags" (string[]), "anchor_suggestion" (descriptive keyword). Omit hint, layout, section_id, image_slot and design_id: the plugin fills them from the contract.',
 				'COPY THIS SHAPE EXACTLY for ' . $design_id . ' (replace every placeholder value, keep the key names and the number of sections; set unused table/quote/cards/bullets to null or [] exactly as shown): ' . self::lp_example( $context ),
 				isset( $context['lp_brief'] ) ? LpBriefGenerator::to_prompt( $context['lp_brief'] ) : '',
-				'Except for the Attention hero where the design contract requires 25–60 words, write 2–3 short paragraphs per section body (about 120–220 words total), separated by \n\n. Each paragraph must add a new angle: context, concrete example, then outcome/objection. Use cards for benefits/packages, bullets for supporting details, a table for real comparisons/specifications, and a numbered process only where sequence matters. Never label sections with framework names such as Attention or Desire. Empty arrays/objects are valid when no relevant data exists. Do not repeat the same facts across every step.',
+				'Except for the Attention hero where the design contract requires 25–60 words, write 2–3 short paragraphs per section body (about 180–300 words total), separated by \n\n. Each paragraph must add a new angle: context, concrete example with observable detail, then outcome/objection. Include at least one comparison, one objection answered, and one clear next step per section where relevant. Use cards for benefits/packages, bullets for supporting details, a table for real comparisons/specifications, and a numbered process only where sequence matters. Never label sections with framework names such as Attention or Desire. Empty arrays/objects are valid when no relevant data exists. Do not repeat the same facts across every step.',
 				'Use only prices, guarantees and evidence explicitly supplied by the campaign. Never output testimonial placeholders, fake quotes, invented awards or unverified claims. Empty quote when no attributed evidence is provided. All content strings must be plain text.',
 				self::tags_line( $context ),
 			) ),

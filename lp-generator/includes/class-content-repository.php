@@ -99,6 +99,7 @@ final class ContentRepository {
 		'parent_pages',
 		'lp_layout',
 		'lp_model',
+		'lp_blueprint',
 		'lp_target_keyword',
 		'article_theme',
 		'topic_mode',
@@ -212,6 +213,7 @@ final class ContentRepository {
 		$context['noindex'] = ExperimentMode::should_noindex( $context );
 		$context['lp_layout'] = 'theme' === (string) $context['lp_layout'] ? 'theme' : 'canvas';
 		$context['lp_model'] = LpTemplate::clean( $context['lp_model'] ?? 'editorial' );
+		$context['lp_blueprint'] = LpBlueprint::clean( $context['lp_blueprint'] ?? '' );
 		$context['lp_target_keyword'] = trim( sanitize_text_field( (string) ( $context['lp_target_keyword'] ?? '' ) ) );
 		$context['article_theme'] = in_array( (string) ( $context['article_theme'] ?? '' ), array( 'editorial', 'magazine', 'minimal' ), true ) ? (string) $context['article_theme'] : 'editorial';
 		$context['bofu_mode'] = 'existing' === (string) $context['bofu_mode'] ? 'existing' : 'new';
@@ -372,6 +374,7 @@ final class ContentRepository {
 			'internal_link_enabled' => 1,
 			'internal_link_target' => 'bofu',
 			'lp_model' => 'editorial',
+			'lp_blueprint' => LpBlueprint::DEFAULT,
 			'lp_target_keyword' => '',
 			'article_theme' => 'editorial',
 			'bofu_mode' => 'new',

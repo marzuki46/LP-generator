@@ -1,9 +1,9 @@
 {
-  "version": "2.0.4",
-  "package": "https://github.com/marzuki46/LP-generator/releases/download/v2.0.4/lp-generator-2.0.4.zip",
+  "version": "2.0.5",
+  "package": "https://github.com/marzuki46/LP-generator/releases/download/v2.0.5/lp-generator-2.0.5.zip",
   "homepage": "https://github.com/marzuki46/LP-generator",
   "requires": "6.4",
   "requires_php": "8.1",
   "tested": "6.8",
-  "changelog": "<ul><li>Navigasi LP AIDA: Home root domain, Blog keyword + kota, Jasa LP wilayah, Contact &amp; About Us root domain (bisa dioverride).</li><li>Kartu harga 2–4 paket dengan perbandingan fitur dan badge paket unggulan.</li><li>Area layanan menurun tanpa koma dan footer punya paragraf penjelas penawaran.</li><li>Rekomendasi AI mengisi seluruh field campaign relevan termasuk paket harga.</li><li>CSS form campaign dan repeater harga diperbaiki.</li></ul>"
+  "changelog": "<ul><li>5 blueprint LP mini-site: SaaS, Local Service, Product Launch, Affiliate Review, Direct Response.</li><li>Blueprint menentukan blok dan kedalaman konten; copywriting framework dan model desain tetap dipakai.</li><li>Prompt LP lebih dalam: 180–300 kata per section, comparison, objection, next step, token 12000.</li><li>Perbaikan kontras judul hero pada blueprint terang.</li></ul>"
 }

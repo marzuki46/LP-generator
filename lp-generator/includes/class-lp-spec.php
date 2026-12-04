@@ -8,7 +8,7 @@ final class LpSpec {
  public const FIXED_FIELDS = array(
   'campaign_id','item_id','offer_name','offer_url','offer_type','audience','problem',
   'promise','benefits','price','city','language','framework','framework_slug',
-  'lp_model','lp_target_keyword','sections','sources','entities','created_at','checked_at',
+  'lp_model','lp_blueprint','lp_target_keyword','sections','sources','entities','created_at','checked_at',
  );
 
  /** Path to the JSON Schema (documentation + external consumers). */
@@ -36,6 +36,7 @@ final class LpSpec {
   $spec['framework']      = (string) ( $campaign['framework'] ?? Frameworks::get( $slug )['label'] );
   $spec['framework_slug'] = $slug;
   $spec['lp_model']       = LpTemplate::clean( $raw['lp_model'] ?? ( $campaign['lp_model'] ?? 'editorial' ) );
+  $spec['lp_blueprint']   = LpBlueprint::clean( $raw['lp_blueprint'] ?? ( $campaign['lp_blueprint'] ?? '' ) );
   $spec['entities']       = self::string_list( is_array( $raw['entities'] ?? null ) ? $raw['entities'] : array() );
   $spec['sources']        = is_array( $raw['sources'] ?? null ) ? array_values( $raw['sources'] ) : (array) ( $campaign['research_sources'] ?? array() );
   $spec['created_at'] = (string) ( $raw['created_at'] ?? $now );

@@ -33,9 +33,11 @@ final class LpTypeTemplate {
    . ' lpg-lpt lpg-lpt--' . esc_attr( $type )
    . ' lpg-lpm lpg-lpm--' . esc_attr( $model )
    . ( $aida_service ? ' lpg-lpt--aida-service' : '' )
+   . ' ' . esc_attr( LpBlueprint::shell_class( $campaign ) )
    . '" data-framework="' . esc_attr( sanitize_key( (string) ( $campaign['framework_slug'] ?? 'aida' ) ) )
    . '" data-lp-type="' . esc_attr( $type )
-   . '" data-lp-model="' . esc_attr( $model ) . '"';
+   . '" data-lp-model="' . esc_attr( $model )
+   . '" data-lp-blueprint="' . esc_attr( LpBlueprint::clean( $campaign['lp_blueprint'] ?? '' ) ) . '"';
   if ( DesignContract::active( $campaign ) ) {
    $html .= ' data-design-id="' . esc_attr( DesignContract::id_for( (string) ( $campaign['framework_slug'] ?? '' ) ) ) . '"';
   }
